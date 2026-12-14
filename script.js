@@ -93,7 +93,7 @@ function sauverOuvertes(liste) {
 let ouvertes = lireOuvertes();
 
 function cheminImage(jour) {
-  return "images/jour" + String(jour).padStart(2, "0") + ".jpg";
+  return "jour" + String(jour).padStart(2, "0") + ".jpg";
 }
 
 // ---------- construction des cases ----------
