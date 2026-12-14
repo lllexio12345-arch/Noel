@@ -1,49 +1,343 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calendrier de l'Avent 2027</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noël 2027</title>
+    <link rel="icon" type="image/png" href="sapin/favicon.png">
+
+    <!-- Polices de Noël (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Lora:ital@1&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            overflow: hidden;
+            color: white;
+            /* ciel de nuit d'hiver */
+            background: radial-gradient(circle at 85% 12%, #2c4a7a 0%, #122544 35%, #070f22 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ---------- Guirlande lumineuse en haut ---------- */
+        #guirlande {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            display: flex;
+            justify-content: space-around;
+            border-top: 3px solid #1d3b1d;   /* le fil */
+            z-index: 5;
+        }
+
+        .ampoule {
+            width: 14px;
+            height: 22px;
+            border-radius: 50%;
+            position: relative;
+            animation: clignoter 1s infinite alternate;
+        }
+
+        /* le petit culot vert au-dessus de l'ampoule */
+        .ampoule::before {
+            content: "";
+            position: absolute;
+            top: -5px;
+            left: 3px;
+            width: 8px;
+            height: 7px;
+            background: #1d3b1d;
+            border-radius: 2px;
+        }
+
+        @keyframes clignoter {
+            from { opacity: 0.35; box-shadow: none; }
+            to   { opacity: 1;    box-shadow: 0 0 18px 4px currentColor; }
+        }
+
+        /* ---------- Titre ---------- */
+        h1 {
+            font-family: "Mountains of Christmas", cursive;
+            font-size: 96px;
+            color: #f5d37a;
+            text-shadow: 0 0 25px rgba(245, 211, 122, 0.6), 0 4px 0 #8e1c12;
+            margin: 90px 0 0 0;
+        }
+
+        .sous-titre {
+            font-family: "Lora", serif;
+            font-style: italic;
+            font-size: 24px;
+            color: #e8eef7;
+            margin: 5px 0 45px 0;
+        }
+
+        /* ---------- Les deux cartes en forme de cadeau ---------- */
+        #choix {
+            display: flex;
+            gap: 80px;
+            z-index: 2;
+        }
+
+        .cadeau {
+            position: relative;
+            width: 290px;
+            height: 310px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 22px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .rouge {
+            background: repeating-linear-gradient(45deg, #b3261e 0 18px, #a01f18 18px 36px);
+        }
+
+        .vert {
+            background: repeating-linear-gradient(45deg, #1f6b35 0 18px, #1a5c2d 18px 36px);
+        }
+
+        .cadeau:hover {
+            transform: translateY(-12px) rotate(-2deg);
+            box-shadow: 0 0 40px rgba(245, 211, 122, 0.7);
+        }
+
+        /* ruban vertical et horizontal */
+        .cadeau::before,
+        .cadeau::after {
+            content: "";
+            position: absolute;
+            background: linear-gradient(90deg, #d4a93a, #f5d37a, #d4a93a);
+        }
+
+        .cadeau::before {
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 26px;
+            transform: translateX(-50%);
+        }
+
+        .cadeau::after {
+            top: 42%;
+            left: 0;
+            right: 0;
+            height: 26px;
+            background: linear-gradient(#d4a93a, #f5d37a, #d4a93a);
+        }
+
+        /* le nœud du ruban */
+        .noeud {
+            position: absolute;
+            top: -34px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 40px;
+            z-index: 3;
+        }
+
+        .noeud::before,
+        .noeud::after {
+            content: "";
+            position: absolute;
+            top: 2px;
+            width: 50px;
+            height: 30px;
+            border: 8px solid #f5d37a;
+            border-radius: 50%;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .noeud::before {
+            left: -2px;
+            transform: rotate(-25deg);
+        }
+
+        .noeud::after {
+            right: -2px;
+            transform: rotate(25deg);
+        }
+
+        /* le centre du nœud */
+        .noeud span {
+            position: absolute;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 22px;
+            height: 22px;
+            background: #e2b84f;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        /* étiquette avec le nom du projet */
+        .etiquette {
+            position: relative;
+            z-index: 3;
+            background: #fdf6e3;
+            color: #8e1c12;
+            font-family: "Mountains of Christmas", cursive;
+            font-size: 30px;
+            padding: 6px 22px;
+            white-space: nowrap;
+            border-radius: 6px;
+            border: 2px dashed #d4a93a;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+        }
+
+        /* image du sapin dans la première carte */
+        .apercu-sapin {
+            position: absolute;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            height: 190px;
+            z-index: 3;
+            filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.5));
+        }
+
+        /* mini calendrier dans la deuxième carte */
+        .apercu-calendrier {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: grid;
+            grid-template-columns: repeat(6, 32px);
+            gap: 5px;
+            z-index: 3;
+        }
+
+        .case {
+            height: 32px;
+            background: #fdf6e3;
+            color: #1f6b35;
+            font-family: "Lora", serif;
+            font-weight: bold;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .case:nth-child(even) {
+            background: #f5d37a;
+            color: #8e1c12;
+        }
+
+        /* ---------- Sol enneigé ---------- */
+        #sol {
+            position: fixed;
+            bottom: -60px;
+            left: 0;
+            width: 100%;
+            height: 260px;
+            object-fit: fill;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* ---------- Flocons ---------- */
+        .flocon {
+            position: fixed;
+            top: -10px;
+            border-radius: 50%;
+            background: white;
+            pointer-events: none;
+            z-index: 4;
+            animation: tomber linear forwards;
+        }
+
+        @keyframes tomber {
+            to { transform: translateY(110vh) translateX(40px); }
+        }
+    </style>
 </head>
 <body>
+    <div id="guirlande"></div>
 
-  <!-- guirlande lumineuse en haut de la page -->
-  <div class="guirlande" aria-hidden="true"></div>
+    <h1>Feliz Natal </h1>
+    <p class="sous-titre">Escolhe o teu presente</p>
 
-  <header>
-    <p class="sur-titre">Noël 2027</p>
-    <h1>Calendrier <span>de l'Avent</span></h1>
-    <p class="sous-titre">24 jours, 24 chiens déguisés. Une case par jour, pas de triche&nbsp;!</p>
-  </header>
+    <div id="choix">
+        <a class="cadeau rouge" href="sapin/index.html">
+            <span class="noeud"><span></span></span>
+            <img class="apercu-sapin" src="sapin/sapin.png" alt="Sapin">
+            <span class="etiquette">a arvore</span>
+        </a>
 
-  <main>
-    <div class="boite">
-      <div id="calendrier" class="grille"></div>
+        <a class="cadeau vert" href="calendrier/index.html">
+            <span class="noeud"><span></span></span>
+            <div class="apercu-calendrier" id="mini-calendrier"></div>
+            <span class="etiquette">o calendario</span>
+        </a>
     </div>
-    <p class="note" id="note"></p>
-  </main>
 
-  <!-- fenêtre qui s'affiche quand on clique sur une case ouverte -->
-  <div class="visionneuse" id="visionneuse" hidden>
-    <figure class="polaroid">
-      <span class="scotch"></span>
-      <img id="visionneuse-img" src="" alt="">
-      <figcaption>
-        <span class="date" id="visionneuse-date"></span>
-        <span id="visionneuse-texte"></span>
-      </figcaption>
-    </figure>
-    <button class="fermer" id="fermer" aria-label="Fermer">fermer</button>
-  </div>
+    <img id="sol" src="sapin/neige.png" alt="">
 
-  <footer>
-   Leonardo Rezende Godinho Décembre 2026
-  </footer>
+    <script>
+        // 1) Guirlande : on crée les ampoules
+        const guirlande = document.getElementById("guirlande");
+        const couleurs = ["#ff4d4d", "#ffd84d", "#4dff88", "#4dc3ff", "#ff7de9"];
 
-  <script src="script.js"></script>
+        for (let i = 0; i < 30; i++) {
+            const ampoule = document.createElement("div");
+            ampoule.className = "ampoule";
+            ampoule.style.color = couleurs[i % couleurs.length];
+            ampoule.style.background = couleurs[i % couleurs.length];
+            ampoule.style.marginTop = (8 + Math.sin(i) * 8) + "px";     // effet de fil qui pend
+            ampoule.style.animationDelay = (i % 3) * 0.33 + "s";         // pas toutes en même temps
+            guirlande.appendChild(ampoule);
+        }
+
+        // 2) Mini calendrier : les cases 1 à 24
+        const mini = document.getElementById("mini-calendrier");
+        for (let jour = 1; jour <= 24; jour++) {
+            const c = document.createElement("div");
+            c.className = "case";
+            c.textContent = jour;
+            mini.appendChild(c);
+        }
+
+        // 3) Neige qui tombe en continu
+        function creerFlocon() {
+            const flocon = document.createElement("div");
+            flocon.className = "flocon";
+            const taille = 2 + Math.random() * 6;
+            flocon.style.width = taille + "px";
+            flocon.style.height = taille + "px";
+            flocon.style.opacity = 0.5 + Math.random() * 0.5;
+            flocon.style.left = Math.random() * 100 + "vw";
+            flocon.style.animationDuration = (5 + Math.random() * 6) + "s";
+            document.body.appendChild(flocon);
+
+            setTimeout(function () {
+                flocon.remove();
+            }, 11000);
+        }
+
+        setInterval(creerFlocon, 120);
+    </script>
 </body>
 </html>

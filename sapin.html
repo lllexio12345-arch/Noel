@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+
+</head>
+<body>
+    <h1>Feliz Natal Mãe :D</h1>
+    <p id="compteur"></p>
+
+    <!-- Le sapin et ses décorations -->
+    <div id="zone-sapin">
+        <img id="sapin" src="sapin.png" alt="sapin">
+
+        <!-- Boules (top / left = position sur le sapin) -->
+        <div class="boule" style="top: 30%; left: 25%; background: red;"></div>
+        <div class="boule" style="top: 32%; left: 72%; background: blue;"></div>
+        <div class="boule" style="top: 62%; left: 15%; background: gold;"></div>
+        <div class="boule" style="top: 65%; left: 80%; background: purple;"></div>
+        <div class="boule" style="top: 82%; left: 28%; background: red;"></div>
+        <div class="boule" style="top: 85%; left: 68%; background: gold;"></div>
+        <div class="boule" style="top: 90%; left: 48%; background: blue;"></div>
+
+        <!-- Bougies -->
+        <div class="bougie" style="top: 20%; left: 40%;"><div class="flamme"></div></div>
+        <div class="bougie" style="top: 22%; left: 58%;"><div class="flamme"></div></div>
+        <div class="bougie" style="top: 50%; left: 10%;"><div class="flamme"></div></div>
+        <div class="bougie" style="top: 52%; left: 87%;"><div class="flamme"></div></div>
+        <div class="bougie" style="top: 75%; left: 50%;"><div class="flamme"></div></div>
+    </div>
+
+    <!-- Cadeaux au pied du sapin -->
+    <div id="cadeaux">
+        <span class="cadeau">🎁</span>
+        <span class="cadeau">🎁</span>
+        <span class="cadeau">🎁</span>
+    </div>
+    <p id="surprise">Clique sur un cadeau !</p>
+
+    <button id="bouton">🎅 Clica aqui !!!</button>
+    <img id="neige" src="neige.png" alt="neige">
+
+    <script>
+        // On récupère les éléments
+        const bouton = document.getElementById("bouton");
+        const zoneSapin = document.getElementById("zone-sapin");
+        const compteur = document.getElementById("compteur");
+        const surprise = document.getElementById("surprise");
+
+        // 1) Compte à rebours jusqu'à Noël
+        const aujourdhui = new Date();
+        let noel = new Date(aujourdhui.getFullYear(), 11, 25); // 11 = décembre
+        if (aujourdhui > noel) {
+            noel = new Date(aujourdhui.getFullYear() + 1, 11, 25);
+        }
+        const jours = Math.ceil((noel - aujourdhui) / (1000 * 60 * 60 * 24));
+        compteur.textContent = "Plus que " + jours + " jours avant Noël 🎄";
+
+        // 2) Flocons
+        function creerFlocon() {
+            const flocon = document.createElement("div");
+            flocon.className = "flocon";
+            flocon.textContent = "❄";
+            flocon.style.left = Math.random() * 100 + "vw";
+            flocon.style.animationDuration = (2 + Math.random() * 3) + "s";
+            document.body.appendChild(flocon);
+
+            setTimeout(function () {
+                flocon.remove();
+            }, 5000);
+        }
+
+        // 3) Bouton : le sapin (avec ses décorations) danse + neige
+        bouton.addEventListener("click", function () {
+            zoneSapin.classList.toggle("danse");
+
+            for (let i = 0; i < 50; i++) {
+                setTimeout(creerFlocon, i * 60);
+            }
+        });
+
+        // 4) Boules : clic = nouvelle couleur au hasard
+        const couleurs = ["red", "blue", "gold", "purple", "silver", "deeppink", "orange"];
+        const boules = document.querySelectorAll(".boule");
+
+        boules.forEach(function (boule) {
+            boule.addEventListener("click", function () {
+                const hasard = Math.floor(Math.random() * couleurs.length);
+                boule.style.background = couleurs[hasard];
+            });
+        });
+
+        // 5) Cadeaux : clic = ouverture + surprise
+        const surprises = ["🧸 Un ours en peluche !", "🎮 Une console !", "🍫 Du chocolat !",
+                           "⚽ Un ballon !", "🚲 Un vélo !", "🧦 Des chaussettes... 😐"];
+        const cadeaux = document.querySelectorAll(".cadeau");
+
+        cadeaux.forEach(function (cadeau) {
+            cadeau.addEventListener("click", function () {
+                const hasard = Math.floor(Math.random() * surprises.length);
+                cadeau.textContent = "📦";
+                surprise.textContent = surprises[hasard];
+            });
+        });
+    </script>
+</body>
+</html>

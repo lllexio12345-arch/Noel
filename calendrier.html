@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendrier de l'Avent 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- guirlande lumineuse en haut de la page -->
+  <div class="guirlande" aria-hidden="true"></div>
+
+  <header>
+    <p class="sur-titre">Noël 2027</p>
+    <h1>Calendrier <span>de l'Avent</span></h1>
+    <p class="sous-titre">24 jours, 24 chiens déguisés. Une case par jour, pas de triche&nbsp;!</p>
+  </header>
+
+  <main>
+    <div class="boite">
+      <div id="calendrier" class="grille"></div>
+    </div>
+    <p class="note" id="note"></p>
+  </main>
+
+  <!-- fenêtre qui s'affiche quand on clique sur une case ouverte -->
+  <div class="visionneuse" id="visionneuse" hidden>
+    <figure class="polaroid">
+      <span class="scotch"></span>
+      <img id="visionneuse-img" src="" alt="">
+      <figcaption>
+        <span class="date" id="visionneuse-date"></span>
+        <span id="visionneuse-texte"></span>
+      </figcaption>
+    </figure>
+    <button class="fermer" id="fermer" aria-label="Fermer">fermer</button>
+  </div>
+
+  <footer>
+   Leonardo Rezende Godinho Décembre 2026
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
