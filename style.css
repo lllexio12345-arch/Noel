@@ -1,0 +1,483 @@
+/* =========================================================
+   Calendrier de l'Avent - Noël 2027
+   ========================================================= */
+
+:root {
+  --sapin: #1d3528;
+  --sapin-fonce: #142519;
+  --rouge: #a8232b;
+  --rouge-fonce: #7c161d;
+  --vert: #2e5a3a;
+  --creme: #f1e6cc;
+  --carton: #b88a5b;
+  --carton-fonce: #8a6440;
+  --or: #d9a648;
+  --encre: #2a1d14;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Kalam", cursive;
+  color: var(--creme);
+  background-color: var(--sapin);
+  /* petit motif de papier peint : des points dorés en quinconce */
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(217, 166, 72, .16) 1.5px, transparent 2px),
+    radial-gradient(circle at 75% 75%, rgba(217, 166, 72, .10) 1.5px, transparent 2px),
+    radial-gradient(ellipse 65% 520px at 50% 0, #2a4a37, transparent);
+  background-size: 34px 34px, 34px 34px, 100% 700px;
+  background-repeat: repeat, repeat, no-repeat;
+  overflow-x: hidden;
+}
+
+/* grain de papier par-dessus toute la page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: .12;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ---------- guirlande ---------- */
+
+.guirlande {
+  display: flex;
+  justify-content: center;
+  height: 50px;
+  overflow: hidden;
+}
+
+.segment {
+  position: relative;
+  flex: 0 0 auto;
+  width: 86px;
+  height: 24px;
+  border-bottom: 2px solid #0c1610;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+
+.ampoule {
+  position: absolute;
+  left: 50%;
+  bottom: -19px;
+  width: 11px;
+  height: 17px;
+  margin-left: -5px;
+  border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+  background: var(--couleur);
+  box-shadow: 0 0 14px 3px var(--couleur);
+  transform: rotate(var(--angle));
+  animation: clignote var(--duree) ease-in-out infinite;
+  animation-delay: var(--delai);
+}
+
+/* le petit culot de l'ampoule */
+.ampoule::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 2px;
+  width: 7px;
+  height: 5px;
+  border-radius: 1px;
+  background: #3b3b30;
+}
+
+@keyframes clignote {
+  0%, 100% { opacity: 1; }
+  45%      { opacity: 1; }
+  55%      { opacity: .35; box-shadow: none; }
+  70%      { opacity: 1; }
+}
+
+/* ---------- en-tête ---------- */
+
+header {
+  text-align: center;
+  padding: 1.5rem 1rem 2.2rem;
+}
+
+.sur-titre {
+  display: inline-block;
+  font-size: 1.15rem;
+  color: var(--or);
+  transform: rotate(-3deg);
+  margin-bottom: .2rem;
+}
+
+h1 {
+  font-family: "Fraunces", serif;
+  font-weight: 900;
+  font-size: clamp(2.4rem, 7vw, 4.6rem);
+  line-height: .95;
+  color: var(--creme);
+  letter-spacing: -.02em;
+  text-shadow: 3px 3px 0 var(--rouge-fonce);
+}
+
+h1 span {
+  display: block;
+  font-weight: 600;
+  font-style: italic;
+  font-size: .62em;
+  color: var(--or);
+  text-shadow: none;
+}
+
+.sous-titre {
+  margin-top: .9rem;
+  font-size: 1.1rem;
+  opacity: .85;
+}
+
+/* ---------- la boîte en carton ---------- */
+
+main {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+}
+
+.boite {
+  padding: 18px;
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .035) 0 2px, transparent 2px 7px),
+    var(--carton);
+  box-shadow:
+    inset 0 0 0 3px var(--carton-fonce),
+    inset 0 0 40px rgba(60, 35, 10, .35),
+    0 18px 40px rgba(0, 0, 0, .45);
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: 128px;
+  grid-auto-flow: dense;
+  gap: 12px;
+}
+
+/* tailles des cases */
+.large  { grid-column: span 2; }
+.haute  { grid-row: span 2; }
+.grande { grid-column: span 2; grid-row: span 2; }
+
+/* ---------- une case ---------- */
+
+.case {
+  position: relative;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  background: var(--sapin-fonce);
+  border-radius: 3px;
+  perspective: 2400px;
+  /* le "trou" dans le carton derrière la porte */
+  box-shadow: inset 0 4px 12px rgba(0, 0, 0, .7);
+}
+
+.case:focus-visible {
+  outline: 3px dashed var(--or);
+  outline-offset: 3px;
+}
+
+.interieur {
+  position: absolute;
+  inset: 6px;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.interieur img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* la porte qui pivote sur sa charnière gauche */
+.porte {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform .9s cubic-bezier(.3, 1.4, .5, 1);
+  z-index: 2;
+}
+
+.face,
+.dos {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.dos {
+  transform: rotateY(180deg);
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, .05) 0 1px, transparent 1px 5px),
+    #c9a77c;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15);
+}
+
+.face {
+  display: flex;
+  padding: 10px 12px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .12),
+    inset 0 -3px 0 rgba(0, 0, 0, .18),
+    0 2px 3px rgba(0, 0, 0, .3);
+}
+
+/* trait pointillé = ligne de découpe */
+.face::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1.5px dashed rgba(255, 255, 255, .25);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.case.ouverte {
+  z-index: 3;
+}
+
+.case.ouverte .porte {
+  transform: rotateY(-97deg);
+}
+
+.case:not(.ouverte):hover .porte {
+  transform: rotateY(-9deg);
+}
+
+/* ---------- numéros ---------- */
+
+.num {
+  font-family: "Fraunces", serif;
+  font-weight: 900;
+  font-size: 2.3rem;
+  line-height: 1;
+  color: var(--creme);
+}
+
+.grande .num { font-size: 5rem; }
+.haute .num  { font-size: 3rem; }
+
+/* placement des numéros : pas toujours au même endroit */
+.pos-hg { align-items: flex-start; justify-content: flex-start; }
+.pos-bd { align-items: flex-end;   justify-content: flex-end; }
+.pos-c  { align-items: center;     justify-content: center; }
+.pos-bg { align-items: flex-end;   justify-content: flex-start; }
+
+/* numéro dans une pastille, comme un tampon */
+.tampon .num {
+  display: grid;
+  place-items: center;
+  width: 2.3em;
+  height: 2.3em;
+  font-size: 1.35rem;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  transform: rotate(-8deg);
+}
+
+/* ---------- motifs des portes ---------- */
+
+.m-rouge .face {
+  background:
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, .07) 0 6px, transparent 6px 18px),
+    var(--rouge);
+}
+
+.m-vert .face {
+  background:
+    radial-gradient(circle, rgba(241, 230, 204, .22) 2px, transparent 2.5px) 0 0 / 16px 16px,
+    var(--vert);
+}
+
+.m-creme .face {
+  background: var(--creme);
+}
+.m-creme .num { color: var(--rouge); }
+.m-creme .face::after { border-color: rgba(168, 35, 43, .35); }
+
+.m-ecossais .face {
+  background:
+    repeating-linear-gradient(90deg, rgba(20, 50, 30, .55) 0 10px, transparent 10px 30px),
+    repeating-linear-gradient(0deg, rgba(20, 50, 30, .55) 0 10px, transparent 10px 30px),
+    repeating-linear-gradient(90deg, transparent 0 22px, rgba(217, 166, 72, .5) 22px 24px, transparent 24px 30px),
+    var(--rouge);
+}
+
+.m-kraft .face {
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .04) 0 1px, transparent 1px 4px),
+    #c79f6e;
+}
+.m-kraft .num { color: var(--encre); }
+.m-kraft .face::after { border-color: rgba(42, 29, 20, .3); }
+
+.m-sucre .face {
+  background:
+    repeating-linear-gradient(45deg, var(--creme) 0 9px, #c33a3f 9px 18px);
+}
+.m-sucre .num {
+  background: var(--creme);
+  color: var(--rouge);
+  padding: .1em .25em;
+  border-radius: 3px;
+}
+
+/* ---------- case pas encore disponible ---------- */
+
+.case.fermee .face::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--or);
+  box-shadow: inset -1px -1px 0 rgba(0, 0, 0, .3);
+}
+
+.case.secoue .porte {
+  animation: secoue .4s;
+}
+
+@keyframes secoue {
+  0%, 100% { transform: rotate(0); }
+  25%      { transform: rotate(-2deg); }
+  75%      { transform: rotate(2deg); }
+}
+
+.note {
+  min-height: 1.6em;
+  margin-top: 1.1rem;
+  text-align: center;
+  font-size: 1.15rem;
+  color: var(--or);
+}
+
+/* ---------- visionneuse (polaroid) ---------- */
+
+.visionneuse {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  padding: 1rem;
+  background: rgba(10, 20, 14, .82);
+}
+
+.visionneuse[hidden] {
+  display: none;
+}
+
+.polaroid {
+  position: relative;
+  width: min(420px, 88vw);
+  padding: 14px 14px 0;
+  background: #fbf8f1;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .6);
+  transform: rotate(-2.5deg);
+  animation: pose .45s cubic-bezier(.2, 1.3, .5, 1);
+}
+
+@keyframes pose {
+  from { transform: rotate(6deg) translateY(40px) scale(.85); opacity: 0; }
+}
+
+.polaroid img {
+  display: block;
+  width: 100%;
+  max-height: 62vh;
+  object-fit: cover;
+  background: #ddd;
+}
+
+.polaroid figcaption {
+  padding: 12px 4px 18px;
+  color: var(--encre);
+  font-size: 1.3rem;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.polaroid .date {
+  display: block;
+  font-size: .95rem;
+  color: var(--rouge);
+}
+
+/* bout de scotch en haut de la photo */
+.scotch {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 110px;
+  height: 30px;
+  margin-left: -55px;
+  background: rgba(240, 230, 190, .7);
+  transform: rotate(3deg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .15);
+}
+
+.fermer {
+  border: 2px solid var(--creme);
+  background: transparent;
+  color: var(--creme);
+  font: inherit;
+  font-size: 1.1rem;
+  padding: .25rem 1.2rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.fermer:hover {
+  background: var(--creme);
+  color: var(--sapin);
+}
+
+footer {
+  text-align: center;
+  padding: 1rem 1rem 2rem;
+  font-size: .95rem;
+  opacity: .55;
+}
+
+/* ---------- petits écrans ---------- */
+
+@media (max-width: 680px) {
+  .grille {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 104px;
+    gap: 9px;
+  }
+  .boite { padding: 11px; }
+  .grande .num { font-size: 3.6rem; }
+  .num { font-size: 1.9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .porte, .polaroid, .ampoule { transition: none; animation: none; }
+}
